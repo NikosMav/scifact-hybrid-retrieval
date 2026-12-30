@@ -49,6 +49,12 @@ scifact = [
   "ir-datasets>=0.5.8,<1",
   "pytrec-eval-terrier==0.5.11",
 ]
+# Before/after chat. Needs Python 3.11+. Gradio 6.18+ conflicts with sentence-transformers<4.
+chat = [
+  "gradio>=6,<6.18",
+  "langchain-core>=1,<2",
+  "langchain-openai>=1,<2",
+]
 all = [
   "evidence-retrieval[notebook,dev]",
 ]
