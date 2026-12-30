@@ -17,8 +17,8 @@ from score_before_after import expert_verdict
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results" / "before_after"
-REPO = "https://github.com/NikosMav/scifact-hybrid-retrieval"
-SITE = "https://nikosmav.github.io/scifact-hybrid-retrieval/"
+REPO = "https://github.com/NikosMav/scifact-rag"
+SITE = "https://nikosmav.github.io/scifact-rag/"
 
 STYLE = """
 @font-face{font-family:'Source Serif 4';font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin.woff2) format('woff2')}

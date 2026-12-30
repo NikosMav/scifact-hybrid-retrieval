@@ -12,7 +12,7 @@ The result is a small RAG chat that runs on a laptop, built with LangChain, Grad
 
 Reading fixed 66 answers and broke 11. The gain is 29 percentage points before rounding (95% interval 21 to 37). "Cannot tell" counts as a miss.
 
-**[Read four recorded conversations](https://nikosmav.github.io/scifact-hybrid-retrieval/)**, including the failures.
+**[Read four recorded conversations](https://nikosmav.github.io/scifact-rag/)**, including the failures.
 
 ![A chat where the model answers a claim from memory, then again after reading three abstracts](docs/before-after.png)
 
@@ -52,8 +52,8 @@ NVIDIA's course ends with a chatbot that answers questions about research papers
 You need Python 3.11, 3.12 or 3.13 and a graphics card with 4 GB of memory. No account or API key is needed.
 
 ```bash
-git clone https://github.com/NikosMav/scifact-hybrid-retrieval
-cd scifact-hybrid-retrieval
+git clone https://github.com/NikosMav/scifact-rag
+cd scifact-rag
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e ".[chat]"

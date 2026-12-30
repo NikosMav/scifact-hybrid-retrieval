@@ -3,9 +3,9 @@
 This is an earlier experiment in the same repository, separate from the
 [chat](../README.md). It uses no language model. Given a claim, it picks one sentence
 worth reading from ten abstracts, or abstains if none scores high enough.
-**[Try the recorded examples](https://nikosmav.github.io/scifact-hybrid-retrieval/evidence-reader.html)**.
+**[Try the recorded examples](https://nikosmav.github.io/scifact-rag/evidence-reader.html)**.
 
-[![The keyword selector quotes the study objective. The selective reader quotes the conclusion reporting the association.](reader-preview.png)](https://nikosmav.github.io/scifact-hybrid-retrieval/evidence-reader.html#case-399)
+[![The keyword selector quotes the study objective. The selective reader quotes the conclusion reporting the association.](reader-preview.png)](https://nikosmav.github.io/scifact-rag/evidence-reader.html#case-399)
 
 For a claim about fine particulate air pollution and anxiety, the selective
 reader surfaces sentence 12 of SciFact abstract 791050. It reports the observed

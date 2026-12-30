@@ -51,8 +51,8 @@ chat = [
 evidence-retrieval = "evidence_retrieval.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/NikosMav/scifact-hybrid-retrieval"
-Repository = "https://github.com/NikosMav/scifact-hybrid-retrieval"
+Homepage = "https://github.com/NikosMav/scifact-rag"
+Repository = "https://github.com/NikosMav/scifact-rag"
 
 [tool.setuptools.packages.find]
 include = ["evidence_retrieval*"]
