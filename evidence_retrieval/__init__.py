@@ -1,8 +1,3 @@
-"""Rank passages for a claim.
+"""Find scientific evidence, read it, and measure whether reading helps. Not a fact-checker."""
 
-BM25, MiniLM, and hybrid RRF, scored on SciFact.
-ISOT is a closed-corpus demo of the same package, not the evaluation.
-Not a fact-checker. ISOT labels are source buckets, not claim-level truth.
-"""
-
-__version__ = "0.1.0"
+__version__ = "0.2.0"

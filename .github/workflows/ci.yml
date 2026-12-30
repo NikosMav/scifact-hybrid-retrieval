@@ -20,7 +20,7 @@ jobs:
           cache: pip
 
       - name: Install lightweight test stack
-        # Unit tests mock MiniLM / dense encoders and never touch ISOT or BEIR.
+        # Unit tests mock MiniLM / dense encoders and never download BEIR.
         # Install package metadata without pulling torch, sentence-transformers, or ir_datasets.
         # The Terrier wheel provides pytrec_eval without the upstream trec_eval source download.
         run: |
@@ -30,8 +30,6 @@ jobs:
             "pandas>=2.0,<3" \
             "scikit-learn>=1.3,<2" \
             "scipy>=1.11,<2" \
-            "pyarrow>=14,<20" \
-            "joblib>=1.3,<2" \
             "pytest>=7.4,<9" \
             "bm25s>=0.3,<0.4" \
             "PyStemmer>=2.2,<4" \
@@ -46,5 +44,5 @@ jobs:
 
       - name: Verify committed metrics documentation
         run: |
-          python scripts/update_readme_metrics.py
-          git diff --exit-code README.md
+          python scripts/update_search_tables.py
+          git diff --exit-code docs/search.md

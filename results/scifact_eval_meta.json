@@ -1,5 +1,5 @@
 {
-  "task": "SciFact document retrieval (BEIR qrels). Not the ISOT title-recovery check.",
+  "task": "SciFact document retrieval (BEIR qrels).",
   "loader": "ir_datasets",
   "metrics": [
     "ndcg_cut_10",

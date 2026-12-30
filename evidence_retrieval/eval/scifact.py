@@ -98,12 +98,7 @@ def run_document_comparison(
 
     passages = _documents_to_passages(documents)
     config = IndexConfig(
-        n_articles=max(1, len(passages)),
-        chunk_words=120,
-        overlap=20,
-        fields=("body",),
         dense_model=dense_model,
-        sparse_backend="bm25",
         bm25_k1=bm25_k1,
         bm25_b=bm25_b,
     )

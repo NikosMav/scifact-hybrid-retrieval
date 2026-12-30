@@ -66,9 +66,9 @@ The benchmark verifies model and tokenizer checksums before inference.
 ```bash
 mkdir -p /tmp/minilm
 (cd /tmp/minilm && npm pack --ignore-scripts @maycombhq/embed-model@2.0.0-beta.1 && tar xzf maycombhq-embed-model-2.0.0-beta.1.tgz)
-python scripts/download_scifact.py /tmp/scifact-data
+python scripts/download_scifact.py data/scifact
 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false python scripts/benchmark_scifact_open.py \
-  --corpus /tmp/scifact-data/corpus.jsonl --claims /tmp/open-claims.jsonl --collection original \
+  --corpus data/scifact/corpus.jsonl --claims /tmp/open-claims.jsonl --collection original \
   --model-dir /tmp/minilm/package --out /tmp/original-index
 ```
 

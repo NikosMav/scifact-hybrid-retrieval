@@ -38,60 +38,38 @@ def test_bm25_save_load_roundtrip(tmp_path: Path):
     assert restored[0][0] == 0
 
 
-def test_index_bm25_hybrid_and_reload(tmp_path: Path):
+def _index() -> PassageIndex:
     passages = pd.DataFrame(
         [
-            {
-                "chunk_id": "1",
-                "title": "Rates",
-                "text": "the federal reserve raised interest rates to fight inflation",
-            },
-            {
-                "chunk_id": "2",
-                "title": "Lunch",
-                "text": "the school board approved a lunch menu with more vegetables",
-            },
-            {
-                "chunk_id": "3",
-                "title": "Shares",
-                "text": "tech shares climbed after inflation data cooled interest rate fears",
-            },
+            {"chunk_id": 1, "title": "Rates", "passage": "the federal reserve raised interest rates to fight inflation"},
+            {"chunk_id": 2, "title": "Lunch", "passage": "the school board approved a lunch menu with more vegetables"},
+            {"chunk_id": 3, "title": "Shares", "passage": "tech shares climbed after inflation data cooled interest rate fears"},
         ]
     )
-    # from_passages expects doc-style columns only when used via scifact helper.
-    # Here we pass the passage schema directly.
-    passages = passages.rename(columns={"text": "passage"})
-    config = IndexConfig(
-        n_articles=3,
-        chunk_words=40,
-        overlap=5,
-        sparse_backend="bm25",
-        dense_model="fake-minilm",
-    )
-    index = PassageIndex.from_passages(
-        passages,
-        config=config,
-        dense_encoder=FakeDenseEncoder(),
-        show_progress=False,
-    )
-    assert index.sparse is None
-    assert index.bm25 is not None
+    return PassageIndex.from_passages(passages, dense_encoder=FakeDenseEncoder())
+
+
+def test_index_ranks_with_each_method():
+    index = _index()
     hits = index.query("federal reserve interest rates", top_k=2, method="bm25")
-    assert hits[0].chunk_id == "1"
-    assert hits[0].method == "bm25"
-    hybrid = index.query("federal reserve interest rates", top_k=2, method="hybrid")
+    assert [h.rank for h in hits] == [1, 2]
+    assert (hits[0].chunk_id, hits[0].title, hits[0].method) == ("1", "Rates", "bm25")
+    assert index.query("lunch menu vegetables", top_k=1, method="dense")[0].chunk_id == "2"
+    hybrid = index.query("federal reserve interest rates", top_k=2)
     assert hybrid[0].method == "hybrid"
     assert hybrid[0].chunk_id in {"1", "3"}
-    with pytest.raises(RuntimeError, match="TF-IDF"):
-        index.query("federal reserve", top_k=1, method="tfidf")
-
-    out = index.save(tmp_path / "idx")
-    loaded = PassageIndex.load(out)
-    loaded.dense_encoder = FakeDenseEncoder()
-    again = loaded.query("lunch menu vegetables", top_k=1, method="bm25")
-    assert again[0].chunk_id == "2"
 
 
-def test_sparse_backend_rejects_unknown_name():
-    with pytest.raises(ValueError, match="sparse_backend"):
-        IndexConfig(sparse_backend="splade")  # type: ignore[arg-type]
+def test_index_rejects_bad_queries():
+    index = _index()
+    for kwargs in ({"text": " "}, {"text": "rates", "top_k": 0}, {"text": "rates", "method": "tfidf"}):
+        with pytest.raises(ValueError):
+            index.query(**kwargs)
+    with pytest.raises(ValueError, match="chunk_id"):
+        PassageIndex.from_passages(pd.DataFrame({"passage": ["a"]}), dense_encoder=FakeDenseEncoder())
+
+
+@pytest.mark.parametrize("kwargs", [{"embed_batch_size": 0}, {"bm25_k1": 0}, {"bm25_b": 1.5}])
+def test_index_config_rejects_invalid_values(kwargs):
+    with pytest.raises(ValueError):
+        IndexConfig(**kwargs)

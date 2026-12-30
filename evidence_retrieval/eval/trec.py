@@ -1,6 +1,5 @@
 """BEIR-style metrics through pytrec_eval.
 
-The in-repo formulas in ``metrics.py`` stay for unit tests of the ISOT proxy.
 SciFact nDCG@10 and Recall@100 go through pytrec_eval so the number is the
 same definition BEIR publishes.
 """

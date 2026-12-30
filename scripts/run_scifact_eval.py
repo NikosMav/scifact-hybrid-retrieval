@@ -8,7 +8,7 @@ Dev on the train split. Touch the test split only after the metric code is froze
   python scripts/run_scifact_eval.py --split test
 
 Writes results/scifact_<split>_metrics.csv, a per-query file, and
-results/scifact_eval_meta.json. Does not rewrite the ISOT title-recovery tables.
+results/scifact_eval_meta.json.
 
 Metrics are pytrec_eval nDCG@10 and Recall@100. BM25 is bm25s (Lucene scoring,
 k1=0.9, b=0.4, English stopwords, Snowball stemmer). Published anchors, not
@@ -101,7 +101,7 @@ def _update_meta(path: Path, args, result: dict) -> Path:
         meta = json.loads(path.read_text(encoding="utf-8"))
     else:
         meta = {
-            "task": "SciFact document retrieval (BEIR qrels). Not the ISOT title-recovery check.",
+            "task": "SciFact document retrieval (BEIR qrels).",
             "loader": "ir_datasets",
             "metrics": ["ndcg_cut_10", "recall_100", "recip_rank"],
             "metrics_library": "pytrec_eval",

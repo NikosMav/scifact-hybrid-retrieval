@@ -26,9 +26,9 @@ The learned selector gained 29 claims and lost 19, with 140 ties (two-sided pair
 Start in the editable installation described in the repository README. The downloader verifies the public release. The learned selector fits a logistic regression on the original training split, using sentences within evidence-bearing abstracts as examples. Positive sentences belong to at least one annotated rationale. Inputs are cosine similarity, similarity relative to the strongest sentence, relative position, a results/conclusions/findings heading, digit presence and log word count. Neither document IDs nor stance labels are features.
 
 ```bash
-python scripts/download_scifact.py /tmp/scifact-data
-python scripts/compare_sentence_selectors.py --data /tmp/scifact-data --out /tmp/comparison.csv
-python -m evidence_retrieval evidence --data-dir /tmp/scifact-data --selector learned --top-k 1 \
+python scripts/download_scifact.py data/scifact
+python scripts/compare_sentence_selectors.py --data data/scifact --out /tmp/comparison.csv
+python -m evidence_retrieval evidence --data-dir data/scifact --selector learned --top-k 1 \
   "Exposure to fine particulate air pollution is relate to anxiety prevalence."
 ```
 

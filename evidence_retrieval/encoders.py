@@ -1,4 +1,4 @@
-"""Sparse TF-IDF, BM25, and dense sentence-transformer encoders."""
+"""BM25 and dense sentence-transformer encoders."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import Sequence
 
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize
 
 
@@ -19,37 +18,11 @@ DEFAULT_BM25_B = 0.4
 
 
 @dataclass
-class SparseEncoder:
-    """Fit-once TF-IDF encoder over passage text."""
-
-    max_features: int = 50_000
-    ngram_range: tuple[int, int] = (1, 2)
-    min_df: int = 2
-    vectorizer: TfidfVectorizer | None = field(default=None, repr=False)
-
-    def fit(self, texts: Sequence[str]) -> "SparseEncoder":
-        self.vectorizer = TfidfVectorizer(
-            max_features=self.max_features,
-            ngram_range=self.ngram_range,
-            min_df=self.min_df,
-            sublinear_tf=True,
-        )
-        self.vectorizer.fit(list(texts))
-        return self
-
-    def encode(self, texts: Sequence[str]):
-        if self.vectorizer is None:
-            raise RuntimeError("SparseEncoder.fit() must be called before encode().")
-        return self.vectorizer.transform(list(texts))
-
-
-@dataclass
 class BM25Encoder:
-    """Lucene-compatible BM25 via ``bm25s``, beside :class:`SparseEncoder`.
+    """Lucene-compatible BM25 via ``bm25s``.
 
-    TF-IDF stays the default sparse arm so the ISOT title-recovery table can
-    still be regenerated. SciFact uses this encoder. Tokenization is lowercase,
-    English stopwords, and a Snowball English stemmer (PyStemmer).
+    Tokenization is lowercase, English stopwords, and a Snowball English
+    stemmer (PyStemmer).
     """
 
     k1: float = DEFAULT_BM25_K1
