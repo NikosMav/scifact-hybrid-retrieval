@@ -28,7 +28,8 @@ Published reference points for BM25 are nDCG@10 0.665 (BEIR) and 0.6789 (Anserin
 ## What else was tried
 
 A cross-encoder reranker over the top 50 made the hybrid ranking worse. A second
-encoder (BGE) beat MiniLM on its own, but not once combined with BM25.
+encoder (BGE) beat MiniLM on its own. Combined with BM25, it matched MiniLM on nDCG@10
+(0.7189 against 0.7194) and found slightly more within the top 100.
 
 <!-- SCIFACT_ABLATION_TABLE_START -->
 | Method | nDCG@10 | Recall@100 | Reciprocal rank |
@@ -40,7 +41,7 @@ encoder (BGE) beat MiniLM on its own, but not once combined with BM25.
 
 ## Where combining fails
 
-BGE hybrid Recall@100 does move, to 0.9650. On the main comparison, 10 queries drop by at least 0.5 nDCG@10 versus BM25. Query 785 goes from 1.0 to 0.0 while Recall@100 stays 1 (reciprocal rank 1/18). The low-birth-weight claim is outside the top 10 and inside the top 100 for MiniLM and hybrid. Hybrid loses Recall@100 to BM25 on 0 queries and is worse than both parents on 0 test queries. The case notes also cover the methionine and vCJD queries. [Three ranking failures](../results/scifact_failures.md).
+On the main comparison, 10 queries drop by at least 0.5 nDCG@10 versus BM25. Query 785 goes from 1.0 to 0.0 while Recall@100 stays 1 (reciprocal rank 1/18). The low-birth-weight claim is outside the top 10 and inside the top 100 for MiniLM and hybrid. Hybrid loses Recall@100 to BM25 on 0 queries and is worse than both parents on 0 test queries. The case notes also cover the methionine and vCJD queries. [Three ranking failures](../results/scifact_failures.md).
 
 ## A larger collection
 

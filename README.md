@@ -2,13 +2,15 @@
 
 Does a small AI model judge scientific claims better after reading the research? I asked it twice: once from memory, and once with three research abstracts in front of it. Then I compared both answers with expert labels.
 
+The result is a small RAG chat that runs on a laptop, built with LangChain, Gradio and Qwen3-4B alongside NVIDIA's course *Building RAG Agents with LLMs*.
+
 | 188 claims with an expert label | Matched the experts |
 | --- | ---: |
 | From memory | 87 (46%) |
 | **After reading three abstracts** | **142 (76%)** |
 | Always answering "supported" | 124 (66%) |
 
-Reading fixed 66 answers and broke 11. The gain is 29 percentage points (95% interval 21 to 37). "Cannot tell" counts as a miss.
+Reading fixed 66 answers and broke 11. The gain is 29 percentage points before rounding (95% interval 21 to 37). "Cannot tell" counts as a miss.
 
 **[Read four recorded conversations](https://nikosmav.github.io/scifact-hybrid-retrieval/)**, including the failures.
 
@@ -25,7 +27,7 @@ A real quote does not prove the answer, and this is **not a fact-checker**. [How
 
 ## Finding the right papers
 
-Reading only helps if the search finds the right papers, so I measured that separately.
+The model can only read what the search finds, so I measured the search separately.
 
 | Search method | Ranking score (nDCG@10) |
 | --- | ---: |
@@ -37,6 +39,14 @@ The chat uses the combined search. In the 188 claims above, it put a paper with 
 
 I compared the search methods on the same 300 SciFact claims that the reading test draws from, with different search settings. So this is not a test on unseen claims, and it does not show that better search caused the gain from reading. [Full search results and failures](docs/search.md).
 
+## From the course to this project
+
+NVIDIA's course ends with a chatbot that answers questions about research papers, graded by an LLM. This project uses the same building blocks and asks what the reading is worth:
+
+- **Same:** LangChain pipelines, embedding search, a chat that remembers the conversation, and a Gradio interface.
+- **Added:** keyword search next to embedding search, an answer from memory to compare with, and labels from expert annotators instead of an LLM as the judge.
+- **Left out:** a vector database. The embeddings of all 5,183 abstracts take about 8 MB, so searching every one is fast enough.
+
 ## Run it on your computer
 
 You need Python 3.11, 3.12 or 3.13 and a graphics card with 4 GB of memory. No account or API key is needed.
@@ -45,7 +55,7 @@ You need Python 3.11, 3.12 or 3.13 and a graphics card with 4 GB of memory. No a
 git clone https://github.com/NikosMav/scifact-hybrid-retrieval
 cd scifact-hybrid-retrieval
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e ".[chat]"
 python scripts/download_scifact.py data/scifact
 ```
@@ -64,26 +74,13 @@ python -m evidence_retrieval.chat --data-dir data/scifact
 
 The first start takes a few minutes because it prepares the search data. `--cache-ram 0` stops the server from filling your memory with old prompts.
 
-## From the course to this project
-
-I built this alongside NVIDIA's course *Building RAG Agents with LLMs*. The course ends with a chatbot that answers questions about research papers. This project asks what the reading is worth.
-
-| In the course | Here |
-| --- | --- |
-| LangChain pipelines | Three small LangChain pipelines: from memory, after reading, follow-up |
-| Embeddings and a FAISS vector store | The same kind of embedding search combined with keyword search. No FAISS: 5,183 abstracts take about 8 MB, so exact search is enough |
-| Chat with running state | One conversation is one claim, with follow-up questions |
-| Gradio frontend | Gradio chat, plus a page of recorded conversations |
-| LangServe | Left out. It is no longer developed, and one local app does not need it |
-| An LLM grades the chatbot | Labels from SciFact's expert annotators grade it |
-
 ## Check the numbers
 
 ```bash
 python scripts/score_before_after.py results/before_after/answers.jsonl --data data/scifact
 ```
 
-This rebuilds the reading results from the [saved answers](results/before_after/) without a model. The rules were committed before the run. The claims have been public since 2020, so the model may have seen them. Similar comparisons exist, including [one on SciFact](https://github.com/frankgoldfire-sys/scifact-rag-eval).
+This rebuilds the reading results from the [saved answers](results/before_after/) without a model. It needs the SciFact download from the steps above. The rules were committed before the run. The claims have been public since 2020, so the model may have seen them. Similar comparisons exist, including [one on SciFact](https://github.com/frankgoldfire-sys/scifact-rag-eval).
 
 To run the tests, install `python -m pip install -e ".[dev]"` and run `pytest`. They need no model or download.
 

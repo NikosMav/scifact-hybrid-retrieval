@@ -144,7 +144,7 @@ def page(items, metrics, claims, answers, corpus):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Before and after reading</title><meta name="description" content="{summary}">
 <link rel="canonical" href="{SITE}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}">
-<meta property="og:title" content="Does a small AI model judge science better after reading it?"><meta property="og:description" content="{summary}">
+<meta property="og:title" content="Does reading help a small AI model judge scientific claims?"><meta property="og:description" content="{summary}">
 <meta property="og:image" content="{SITE}social.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Bar chart: {before}% from memory, {after}% after reading, {always}% for always answering supported"><meta name="twitter:card" content="summary_large_image">
 <style>{STYLE}{active}{{background:var(--ink);border-color:var(--ink);color:#fff}}</style></head>

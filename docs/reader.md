@@ -78,7 +78,7 @@ Most of the 41 additional hits came from having more chances to select a
 singleton rationale.
 
 ```bash
-OPENBLAS_NUM_THREADS=1 python scripts/evaluate_reader.py --data data/scifact --out /tmp/reader
+python scripts/evaluate_reader.py --data data/scifact --out data/reader
 ```
 
 Each prediction records the selected document and zero-based sentence

@@ -8,7 +8,7 @@ One small model judges the same claim twice. First it sees only the claim. Then 
 | --- | ---: | ---: |
 | Matches the expert label, of 188 | 87 (46%) | 142 (76%) |
 
-Always answering "supported" scores 124 (66%). The gain is 29 percentage points, with a 95% interval of 21 to 37. Reading fixed 66 answers and broke 11.
+Always answering "supported" scores 124 (66%). The gain is 29 percentage points before rounding, with a 95% interval of 21 to 37. Reading fixed 66 answers and broke 11.
 
 | Expert label | Condition | Correct | Wrong | Cannot tell |
 | --- | --- | ---: | ---: | ---: |

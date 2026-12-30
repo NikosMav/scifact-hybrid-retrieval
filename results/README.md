@@ -8,7 +8,7 @@
 | [`reader/`](reader/) | Evidence reader | [Reader](../docs/reader.md) |
 | [`rationales/`](rationales/) and `selector_comparison.csv` | Sentence selection | [Sentence selection](../docs/sentence-selection.md) |
 
-Do not edit these files by hand. Each methods page lists the commands that rebuild them.
+Do not edit these files by hand. The methods pages explain how they were made.
 
 ## SciFact search files
 

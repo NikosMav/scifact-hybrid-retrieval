@@ -24,8 +24,9 @@ def test_readme_numbers_match_the_result_files():
     for key in ("before_correct", "after_correct", "always_supported"):
         assert f"{metrics[key]} ({100 * metrics[key] / metrics['claims']:.0f}%)" in readme
     ndcg = pd.read_csv(ROOT / "results" / "scifact_test_metrics.csv").set_index("method")["ndcg@10"]
-    for method in ("bm25", "dense", "hybrid"):
-        assert f"| {ndcg[method]:.2f} |" in readme
+    rows = {"bm25": "Keywords (BM25)", "dense": "Meaning (MiniLM)", "hybrid": "Both combined"}
+    for method, label in rows.items():
+        assert f"| {label} | {ndcg[method]:.2f} |" in readme
 
 
 def test_scifact_failure_note_matches_the_per_query_csv():
@@ -86,4 +87,4 @@ def test_fusion_tail_matches_the_per_query_csv():
     assert "outside the top 10 and inside the top 100 for MiniLM and hybrid" in page
     assert "Hybrid loses Recall@100 to BM25 on 0 queries" in page
     assert "worse than both parents on 0 test queries" in page
-    assert "BGE hybrid Recall@100 does move, to 0.9650" in page
+    assert "| bge_hybrid | 0.7189 | 0.9650 |" in page
