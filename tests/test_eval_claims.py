@@ -86,7 +86,7 @@ def test_walkthrough_regenerates_the_scifact_test_split():
     script = (ROOT / "scripts" / "run_scifact_eval.py").read_text(encoding="utf-8")
     assert 'default="train"' in script
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    notebook = (ROOT / "evidence_retrieval.ipynb").read_text(encoding="utf-8")
+    notebook = (ROOT / "examples" / "isot_walkthrough.ipynb").read_text(encoding="utf-8")
     builder = (ROOT / "scripts" / "build_retrieval_notebook.py").read_text(encoding="utf-8")
     command = "python scripts/run_scifact_eval.py --split test"
     assert command in readme

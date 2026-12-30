@@ -26,7 +26,7 @@ def format_query_hits(
     query_text: str | None = None,
     method: str | None = None,
 ) -> str:
-    """Human-readable query output for the CLI (and README fixture examples).
+    """Human-readable query output for the CLI (and the test fixture).
 
     Labels are ISOT source buckets, not claim-level truth.
     """
@@ -349,7 +349,7 @@ def build_parser() -> argparse.ArgumentParser:
             "\n"
             "quick install:\n"
             "  pip install -e .\n"
-            "  pip install -r requirements.txt   # + walkthrough notebook\n"
+            "  pip install -e \".[notebook]\"   # + walkthrough notebook\n"
         ),
     )
     sub = parser.add_subparsers(dest="command", required=True)

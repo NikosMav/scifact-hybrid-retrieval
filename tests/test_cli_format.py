@@ -1,4 +1,4 @@
-"""CLI formatting tests — fixture output for README (no model download)."""
+"""CLI formatting tests — fixture output (no model download)."""
 
 from __future__ import annotations
 
@@ -100,15 +100,15 @@ def test_cli_help_is_windows_console_safe():
 
 
 def test_fixture_example_matches_formatter():
-    """Committed README example is generated from this formatter + fixture hits."""
+    """The committed example is generated from this formatter + fixture hits."""
     from pathlib import Path
 
-    example_path = Path(__file__).resolve().parents[1] / "examples" / "query_output_fixture.txt"
+    example_path = Path(__file__).resolve().parent / "fixtures" / "query_output_fixture.txt"
     generated = format_query_hits(
         _sample_hits(),
         query_text="Federal Reserve raises interest rates",
         method="hybrid",
         passage_chars=280,
     )
-    assert example_path.exists(), "examples/query_output_fixture.txt must be committed"
+    assert example_path.exists(), "tests/fixtures/query_output_fixture.txt must be committed"
     assert example_path.read_text(encoding="utf-8") == generated

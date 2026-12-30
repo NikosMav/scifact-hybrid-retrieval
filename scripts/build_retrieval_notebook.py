@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild evidence_retrieval.ipynb as a thin walkthrough over the Python package."""
+"""Rebuild examples/isot_walkthrough.ipynb as a thin walkthrough over the Python package."""
 
 from pathlib import Path
 
@@ -46,14 +46,15 @@ Uses a small article sample and `data/retrieval_index/tiny`. Needs ISOT CSVs in
 from pathlib import Path
 from evidence_retrieval.index import IndexConfig, PassageIndex
 
-INDEX_DIR = Path("data/retrieval_index/tiny")
+DATA_DIR = Path("data") if Path("data").is_dir() else Path("../data")  # run from the root or examples/
+INDEX_DIR = DATA_DIR / "retrieval_index" / "tiny"
 
 if (INDEX_DIR / "chunks.parquet").exists():
     index = PassageIndex.load(INDEX_DIR)
     print(f"Loaded tiny index: {len(index.chunks):,} passages")
 else:
     config = IndexConfig(n_articles=200, chunk_words=120, fields=("body",))
-    index = PassageIndex.build(data_dir="data", config=config, show_progress=True)
+    index = PassageIndex.build(data_dir=DATA_DIR, config=config, show_progress=True)
     index.save(INDEX_DIR)
     print(f"Built + saved tiny index → {INDEX_DIR} ({len(index.chunks):,} passages)")
 """
@@ -93,7 +94,7 @@ python -m evidence_retrieval query "Federal Reserve interest rate decision and m
 
 
 def main():
-    out = Path(__file__).resolve().parents[1] / "evidence_retrieval.ipynb"
+    out = Path(__file__).resolve().parents[1] / "examples" / "isot_walkthrough.ipynb"
     nb = build()
     nbf.write(nb, out)
     print(f"Wrote {out} with {len(nb.cells)} cells")

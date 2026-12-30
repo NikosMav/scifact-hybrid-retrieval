@@ -8,7 +8,7 @@ I gave a small AI model scientific claims twice: once from memory, once with res
 | **After reading three abstracts** | **142 (76%)** |
 | Always answering "supported" | 124 (66%) |
 
-Reading fixed 66 answers and broke 11. The gain is 29 percentage points (95% interval 21 to 37).
+Reading fixed 66 answers and broke 11. The gain is 29 percentage points (95% interval 21 to 37). "Cannot tell" counts as a miss.
 
 **[Read four recorded conversations](https://nikosmav.github.io/scifact-hybrid-retrieval/)** · [How the comparison works](docs/before-after.md)
 
@@ -36,10 +36,10 @@ pip install -e ".[chat]"
 python scripts/download_scifact.py data/scifact
 ```
 
-Download [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) and the model file [`Qwen3-4B-Instruct-2507-Q4_K_M.gguf`](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) into one folder. Start the model there. In Windows PowerShell, write `.\llama-server`:
+Download [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) and the model file [`Qwen3-4B-Instruct-2507-Q4_K_M.gguf`](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) into one folder. Start the model there:
 
 ```bash
-llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf -c 4096 -ngl 99 --parallel 1 --cache-ram 0 --port 8080
+./llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf -c 4096 -ngl 99 --parallel 1 --cache-ram 0 --port 8080
 ```
 
 Leave it running. In a second terminal, go to this repository, activate `.venv` again and start the chat:
@@ -113,7 +113,7 @@ The example uses the dataset’s original wording. Replace the quoted text with 
 
 ### Explore the benchmarks
 
-- **Finding papers.** On the 300-query BEIR SciFact test split, combining keyword and semantic search improved the top-ten ranking score (nDCG@10) from **0.6762** for BM25 to **0.7194**. [Scores and ranked runs](results/README.md).
+- **Finding papers.** On the 300-query BEIR SciFact test split, combining keyword and semantic search improved the top-ten ranking score (nDCG@10) from **0.6762** for BM25 to **0.7194**. [Scores and per-query metrics](results/README.md).
 - **Searching a larger collection.** On published rankings over 500,000 SciFact-Open abstracts, hybrid retrieval found a judged paper in the top ten for **157/206** claims. BM25 reached **134/206**. Semantic search alone also reached **157/206**, with different successes. [Full-corpus results and local timing measurements](docs/scifact-open.md).
 - **Choosing sentences.** Compare a keyword-based selector with a trained selector at the same reading budget. [Paired results and failure cases](docs/sentence-selection.md).
 
@@ -151,13 +151,12 @@ python scripts/run_scifact_ablations.py --split test
 
 </details>
 
-<details>
-<summary>Development, related work and the ISOT news demo</summary>
+</details>
+
+## Development
 
 Install the development dependencies with `python -m pip install -e ".[dev]"` and run `pytest`. The tests use synthetic fixtures and mocked dense encoders. The separate ISOT demo searches news articles. [ISOT setup](docs/isot-demo.md) · [Related research](docs/related-work.md).
 
-</details>
+## License
 
 Code is available under the MIT license. The research data and paper excerpts remain subject to their source terms. [License](LICENSE.md) · [SciFact dataset and paper](https://github.com/allenai/scifact).
-
-</details>

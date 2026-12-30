@@ -1,8 +1,18 @@
-# Retrieval eval outputs
+# Results
 
-One system: a claim in, ranked passages out, scored on SciFact
-(`beir/scifact/test`, 300 queries). Files further down are the ISOT
-closed-corpus demo, not a second evaluation.
+| Where | What | Methods |
+| --- | --- | --- |
+| [`before_after/`](before_after/) | Answers from memory and after reading, with scores | [Before and after reading](../docs/before-after.md) |
+| [`reader/`](reader/) | Selective evidence reader | [Reader](../docs/reader.md) |
+| [`rationales/`](rationales/) and `selector_comparison.csv` | Sentence selection | [Sentence selection](../docs/sentence-selection.md) |
+| [`scifact_open/`](scifact_open/) | Search over 500,000 abstracts | [SciFact-Open](../docs/scifact-open.md) |
+| Files in this folder | Document ranking on SciFact, and the ISOT news demo | Below |
+
+## Document ranking
+
+A claim goes in and ranked passages come out, scored on SciFact
+(`beir/scifact/test`, 300 queries). The ISOT files are a side demo, not a
+second evaluation.
 
 | Method | nDCG@10 | Recall@100 |
 | --- | ---: | ---: |
@@ -18,9 +28,10 @@ Recall@100 does move, to 0.9650. Reranking hybrid's
 top 50 with `cross-encoder/ms-marco-MiniLM-L-6-v2` moves nDCG@10 from 0.7194
 to 0.6903. Three misses from the frozen three-way run are in `scifact_failures.md`.
 
-Regenerate SciFact, then refresh the README tables:
+From the repository root, regenerate SciFact, then refresh the README tables:
 
 ```bash
+python -m pip install -e ".[scifact]"
 python scripts/run_scifact_eval.py --split train
 python scripts/run_scifact_eval.py --split test
 python scripts/run_scifact_ablations.py --split test
@@ -52,6 +63,5 @@ Those scripts do not rewrite the ISOT tables.
 `article_mrr` is not a column. With one gold article it copied passage MRR.
 
 Do not hand-edit metric CSVs. Regenerate the ISOT demo with
-`python scripts/run_retrieval_eval.py` or `python scripts/run_paraphrase_eval.py`,
-then `python scripts/update_readme_metrics.py` (also invoked at the end of `eval`).
+`python scripts/run_retrieval_eval.py` or `python scripts/run_paraphrase_eval.py`.
 Paraphrase eval never rewrites `retrieval_metrics.csv`.

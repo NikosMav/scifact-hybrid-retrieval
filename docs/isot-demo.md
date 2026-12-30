@@ -14,6 +14,7 @@ The demo's default sparse arm is TF-IDF, which is what those committed files
 used. SciFact uses BM25 (`sparse_backend="bm25"`).
 
 ```bash
+python -m pip install -e .
 python scripts/download_data.py
 python -m evidence_retrieval build
 python -m evidence_retrieval query "Federal Reserve raises interest rates" --top-k 5
@@ -22,8 +23,9 @@ python -m evidence_retrieval query "Federal Reserve raises interest rates" --top
 The first build downloads `sentence-transformers/all-MiniLM-L6-v2` and writes
 the index under `data/retrieval_index/default/`. Passages are about 120 words
 with 20-word overlap. `python -m evidence_retrieval eval` regenerates the
-title-recovery files. It does not rewrite the SciFact table.
-`evidence_retrieval.ipynb` is the same demo on a 200-article sample.
+title-recovery files. It does not change the SciFact metric files.
+[`examples/isot_walkthrough.ipynb`](../examples/isot_walkthrough.ipynb) is the
+same demo on a 200-article sample. It needs `pip install -e ".[notebook]"`.
 
 ## Caveats
 

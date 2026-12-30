@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "evidence-retrieval"
 version = "0.1.0"
-description = "SciFact document ranking (BM25, MiniLM, RRF) plus an ISOT closed-corpus demo. Not a fact-checker."
+description = "Before and after reading: how much retrieved abstracts change a small language model's verdicts on SciFact claims. Also an evidence reader and retrieval benchmarks."
 readme = "README.md"
 license = { file = "LICENSE.md" }
 requires-python = ">=3.10"
 authors = [{ name = "Nikos Mavrapidis" }]
-keywords = ["retrieval", "IR", "hybrid-search", "ISOT"]
+keywords = ["SciFact", "RAG", "retrieval", "hybrid-search", "evaluation"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
@@ -33,7 +33,7 @@ dependencies = [
 
 [project.optional-dependencies]
 open-benchmark = ["onnxruntime>=1.18,<2", "tokenizers>=0.20,<1"]
-# Walkthrough notebook (evidence_retrieval.ipynb).
+# Walkthrough notebook (examples/isot_walkthrough.ipynb).
 notebook = [
   "jupyter>=1.0,<2",
   "nbconvert>=7.0,<8",
