@@ -39,7 +39,7 @@ python scripts/download_scifact.py data/scifact
 Download [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) and the model file [`Qwen3-4B-Instruct-2507-Q4_K_M.gguf`](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) into one folder. Start the model there. In Windows PowerShell, write `.\llama-server`:
 
 ```bash
-llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf -c 4096 -ngl 99 --parallel 1 --cache-ram 0
+llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf -c 4096 -ngl 99 --parallel 1 --cache-ram 0 --port 8080
 ```
 
 Leave it running. In a second terminal, go to this repository, activate `.venv` again and start the chat:
