@@ -1,0 +1,54 @@
+{
+  "claims": 188,
+  "paper_groups": 164,
+  "always_supported": 124,
+  "before_correct": 87,
+  "after_correct": 142,
+  "change": 0.2926,
+  "change_95": [
+    0.2108,
+    0.3744
+  ],
+  "fixed": 66,
+  "broken": 11,
+  "evidence_paper_in_top3": 167,
+  "after_correct_when_found": 130,
+  "after_correct_when_missed": 12,
+  "after_correct_citing_expert_sentence": 118,
+  "after_wrong_citing_expert_sentence": 14,
+  "answers_with_rejected_ids": 8,
+  "invalid": {
+    "before": 0,
+    "after": 0
+  },
+  "outcomes": {
+    "supported": {
+      "before": {
+        "correct": 45,
+        "wrong": 42,
+        "cannot_tell_or_invalid": 37
+      },
+      "after": {
+        "correct": 86,
+        "wrong": 17,
+        "cannot_tell_or_invalid": 21
+      }
+    },
+    "contradicted": {
+      "before": {
+        "correct": 42,
+        "wrong": 8,
+        "cannot_tell_or_invalid": 14
+      },
+      "after": {
+        "correct": 56,
+        "wrong": 3,
+        "cannot_tell_or_invalid": 5
+      }
+    }
+  },
+  "no_annotated_evidence": {
+    "claims": 112,
+    "still_gave_a_verdict": 38
+  }
+}

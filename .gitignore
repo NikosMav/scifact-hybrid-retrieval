@@ -27,3 +27,4 @@ htmlcov/
 
 # Netlify / local tooling
 .netlify/
+data/scifact/
