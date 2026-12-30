@@ -1,4 +1,11 @@
-# Read one sentence, or open the evidence set
+# Evidence reader
+
+This is an earlier experiment in the same repository, separate from the
+[chat](../README.md). It uses no language model. Given a claim, it picks one sentence
+worth reading from ten abstracts, or abstains if none scores high enough.
+**[Try the recorded examples](https://nikosmav.github.io/scifact-hybrid-retrieval/evidence-reader.html)**.
+
+[![The keyword selector quotes the study objective. The selective reader quotes the conclusion reporting the association.](reader-preview.png)](https://nikosmav.github.io/scifact-hybrid-retrieval/evidence-reader.html#case-399)
 
 For a claim about fine particulate air pollution and anxiety, the selective
 reader surfaces sentence 12 of SciFact abstract 791050. It reports the observed
@@ -9,8 +16,8 @@ records. A reader can use `--mode first` to inspect it.
 From the repository root with an editable install:
 
 ```bash
-python scripts/download_scifact.py /tmp/scifact-data
-python -m evidence_retrieval read --data-dir /tmp/scifact-data --model results/reader/reader.json \
+python scripts/download_scifact.py data/scifact
+python -m evidence_retrieval read --data-dir data/scifact --model results/reader/reader.json \
   'Exposure to fine particulate air pollution is relate to anxiety prevalence.'
 ```
 
@@ -71,7 +78,7 @@ Most of the 41 additional hits came from having more chances to select a
 singleton rationale.
 
 ```bash
-OPENBLAS_NUM_THREADS=1 python scripts/evaluate_reader.py --data /tmp/scifact-data --out /tmp/reader
+OPENBLAS_NUM_THREADS=1 python scripts/evaluate_reader.py --data data/scifact --out /tmp/reader
 ```
 
 Each prediction records the selected document and zero-based sentence

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -15,6 +16,16 @@ def test_docs_regenerate_the_test_split():
     assert 'default="train"' in script
     page = (ROOT / "docs" / "search.md").read_text(encoding="utf-8")
     assert "python scripts/run_scifact_eval.py --split test" in page
+
+
+def test_readme_numbers_match_the_result_files():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8").replace("**", "")
+    metrics = json.loads((ROOT / "results" / "before_after" / "metrics.json").read_text(encoding="utf-8"))
+    for key in ("before_correct", "after_correct", "always_supported"):
+        assert f"{metrics[key]} ({100 * metrics[key] / metrics['claims']:.0f}%)" in readme
+    ndcg = pd.read_csv(ROOT / "results" / "scifact_test_metrics.csv").set_index("method")["ndcg@10"]
+    for method in ("bm25", "dense", "hybrid"):
+        assert f"| {ndcg[method]:.2f} |" in readme
 
 
 def test_scifact_failure_note_matches_the_per_query_csv():
