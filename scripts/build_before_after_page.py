@@ -18,6 +18,7 @@ from score_before_after import expert_verdict
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results" / "before_after"
 REPO = "https://github.com/NikosMav/scifact-hybrid-retrieval"
+SITE = "https://nikosmav.github.io/scifact-hybrid-retrieval/"
 
 STYLE = """
 @font-face{font-family:'Source Serif 4';font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin.woff2) format('woff2')}
@@ -137,9 +138,15 @@ def page(items, metrics, claims, answers, corpus):
     change = (f"That is {metrics['after_correct'] - metrics['before_correct']} more correct answers, or "
               f"{100 * metrics['change']:+.0f} percentage points before rounding (95% interval {low} to {high})."
               + (" That is no clear improvement." if clear else ""))
+    summary = (f"A small AI model judged {n} scientific claims. It matched the experts on {before}% from memory "
+               f"and {after}% after reading research abstracts.")
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Before and after reading</title><meta name="description" content="A small AI model judged {n} scientific claims. It matched the experts on {before}% from memory and {after}% after reading research abstracts.">
+<title>Before and after reading</title><meta name="description" content="{summary}">
+<link rel="canonical" href="{SITE}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}">
+<meta property="og:title" content="Does a small AI model judge science better after reading it?"><meta property="og:description" content="{summary}">
+<meta property="og:image" content="{SITE}social.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Bar chart: {before}% from memory, {after}% after reading, {always}% for always answering supported"><meta name="twitter:card" content="summary_large_image">
 <style>{STYLE}{active}{{background:var(--ink);border-color:var(--ink);color:#fff}}</style></head>
 <body><main><h1>Before and after reading</h1>
 <p class="intro">I gave a small AI model {n} scientific claims. It matched the experts on <b>{before}% from memory</b> and <b>{after}% after reading</b> research abstracts.</p>
