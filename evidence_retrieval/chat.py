@@ -14,7 +14,7 @@ from evidence_retrieval.eval.rationales import records
 
 LABEL = {"supported": "Supported", "contradicted": "Contradicted",
          "cannot_tell": "Cannot tell", "invalid": "No usable answer"}
-FOLLOWUPS = ["Explain this simply", "What did the study measure?"]
+FOLLOWUPS = ["Explain this simply", "What did these studies measure?"]
 EXAMPLES = [
     "Exposure to fine particulate air pollution is associated with anxiety.",
     "Aspirin inhibits the production of PGE2.",
@@ -96,6 +96,7 @@ def build(assistant):
 
     return gr.ChatInterface(
         reply, examples=EXAMPLES, title="Before and after reading",
+        chatbot=gr.Chatbot(show_label=False, height=640),
         description=("Give a scientific claim. A small AI model answers from memory, then again after reading "
                      "three abstracts. Ask follow-up questions, or clear the chat to try another claim.\n\n"
                      "Quotes are real sentences from the abstracts shown. That does not prove they support the answer."),

@@ -2,7 +2,30 @@
 
 One small model judges the same claim twice. First it sees only the claim. Then it also sees three abstracts found by this repository's hybrid search. Both verdicts are compared with the label SciFact's expert annotators gave.
 
-This page was committed before the 188 development claims were run.
+## Result
+
+| | Before | After |
+| --- | ---: | ---: |
+| Matches the expert label, of 188 | 87 (46%) | 142 (76%) |
+
+Always answering "supported" scores 124 (66%). The gain is 29 percentage points, with a 95% interval of 21 to 37. Reading fixed 66 answers and broke 11.
+
+| Expert label | Condition | Correct | Wrong | Cannot tell |
+| --- | --- | ---: | ---: | ---: |
+| Supported | before | 45 | 42 | 37 |
+| Supported | after | 86 | 17 | 21 |
+| Contradicted | before | 42 | 8 | 14 |
+| Contradicted | after | 56 | 3 | 5 |
+
+- **Memory often declines to answer.** Of its 101 misses, 51 were "cannot tell" and 50 were wrong verdicts. After reading, 26 were "cannot tell" and 20 were wrong.
+- **Search matters.** The three abstracts included a paper with expert-marked evidence for 167 claims, and 130 of those verdicts were correct. For the other 21, 12 were correct.
+- **Right verdict, right sentence.** 118 of the 142 correct answers quoted at least one sentence the experts marked.
+- **Invented citations.** 8 answers cited a sentence that does not exist. The code removed those citations.
+- **The other 112 claims.** The model still gave a verdict on 38 of them.
+
+[Saved answers and metrics](../results/before_after/)
+
+The rules below were committed before the 188 development claims were run.
 
 ## Fixed in advance
 
@@ -24,6 +47,8 @@ Both conditions share the same task text and the same three verdicts: supported,
 **The other 112 claims.** SciFact marks no evidence for them in the papers its annotators checked. That does not make them unknowable: "Aspirin inhibits the production of PGE2" is one of them. They have no expert verdict to compare with, so only one count is reported: how often the model still gave a verdict after reading.
 
 **One run.** The development claims are run once, without automatic retries, and the result is published whichever way it goes. Any rerun is disclosed here.
+
+**What happened during the run.** It was interrupted three times, twice because the laptop ran low on memory and once at a planned time limit. It continued from the saved answers each time, so up to three unsaved requests were sent again. After the memory problem, two server memory options were added: `--load-mode none --cache-ram 0`. The first 45 answers were made without them. As a check, 63 answers were generated again with the final options. All 63 verdicts were the same, though the wording often differed. The published answers are the original ones.
 
 ## How the prompt was chosen
 

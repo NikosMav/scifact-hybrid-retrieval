@@ -1,0 +1,27 @@
+[
+  {
+    "claim_id": 1146,
+    "tab": "Reading helped",
+    "note": "Memory gave the common assumption. The review it quotes found that teaching hospitals typically did no better.",
+    "followup": {
+      "question": "Explain this simply",
+      "raw": "{\"answer\": \"The evidence shows that teaching hospitals do not generally provide better patient outcomes than non-teaching hospitals. While some small differences were found for specific conditions, overall the data do not show a clear advantage for teaching hospitals. Studies that adjusted for patient severity and other factors found no significant difference in outcomes. The available evidence suggests teaching status alone does not improve patient care.\", \"sentence_ids\": [\"1:14\", \"1:15\", \"1:10\"]}"
+    }
+  },
+  {
+    "claim_id": 230,
+    "tab": "Reading hurt",
+    "note": "It quoted the very sentence the experts marked and still reached the opposite verdict. That sentence is about people with two copies of the gene variant, so this one is also a hard call."
+  },
+  {
+    "claim_id": 743,
+    "tab": "Wrong papers found",
+    "note": "Memory was right. The search missed the paper on macrolides, so the model had nothing useful to read."
+  },
+  {
+    "claim_id": 132,
+    "tab": "Not in the abstracts",
+    "before_raw": "{\"reason\": \"Aspirin irreversibly inhibits cyclooxygenase (COX) enzymes, which are responsible for converting arachidonic acid into prostaglandins, including PGE2.\", \"verdict\": \"supported\"}",
+    "note": "This is a well-known effect, but the abstracts it read did not show it. Claims like this are not part of the score."
+  }
+]
