@@ -80,6 +80,11 @@ def test_score_counts_fixes_breaks_and_abstentions():
     assert result["no_annotated_evidence"] == {"claims": 1, "still_gave_a_verdict": 1}
 
 
+def test_wrong_verdicts_quoting_the_right_sentence_are_counted():
+    rows = [answer(1, "before", "supported"), answer(1, "after", "contradicted", ["7"], [("7", 0)])]
+    assert load("score_before_after").score([claim(1, "SUPPORT", "7")], rows)["after_wrong_citing_expert_sentence"] == 1
+
+
 def test_missing_answers_are_not_ignored():
     with pytest.raises(KeyError):
         load("score_before_after").score([claim(1, "SUPPORT", "7")], [])
@@ -136,5 +141,8 @@ def test_chat_answers_twice_then_follows_up_without_searching_again():
     history += [{"role": "user", "content": "What did the study measure?"}, *second]
     list(respond(assess, ask, "Why?", history))
     assert fake.searches == 1
-    assert fake.asked[0] == ("Aspirin works.", "What did the study measure?", None)
+    text, question, (_, verdicts) = fake.asked[0]
+    assert (text, question) == ("Aspirin works.", "What did the study measure?")
+    assert "From memory: Contradicted" in verdicts and "After reading: Supported" in verdicts
+    assert "[1:1]" not in verdicts  # the abstracts are sent once, not repeated here
     assert fake.asked[1][0] == "Aspirin works." and fake.asked[1][2][0] == "What did the study measure?"

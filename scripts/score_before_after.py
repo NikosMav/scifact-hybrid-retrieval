@@ -84,6 +84,8 @@ def score(claims, rows):
         "after_correct_when_found": int(now[found].sum()),
         "after_correct_when_missed": int(now[~found].sum()),
         "after_correct_citing_expert_sentence": int((now & np.array(on_evidence)).sum()),
+        "after_wrong_citing_expert_sentence": sum(
+            v in LABELS.values() and v != g and e for v, g, e in zip(after, gold, on_evidence)),
         "answers_with_rejected_ids": sum(bool(r["rejected_ids"]) for r in after_rows),
         "invalid": {"before": before.count("invalid"), "after": after.count("invalid")},
         "outcomes": {label: {name: outcomes([v for v, g in zip(vs, gold) if g == label],
