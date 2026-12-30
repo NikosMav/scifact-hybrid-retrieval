@@ -15,6 +15,7 @@
   "after_correct_when_found": 130,
   "after_correct_when_missed": 12,
   "after_correct_citing_expert_sentence": 118,
+  "after_wrong_citing_expert_sentence": 14,
   "answers_with_rejected_ids": 8,
   "invalid": {
     "before": 0,

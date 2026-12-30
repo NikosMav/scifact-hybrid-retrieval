@@ -20,10 +20,11 @@ Always answering "supported" scores 124 (66%). The gain is 29 percentage points,
 - **Memory often declines to answer.** Of its 101 misses, 51 were "cannot tell" and 50 were wrong verdicts. After reading, 26 were "cannot tell" and 20 were wrong.
 - **Search matters.** The three abstracts included a paper with expert-marked evidence for 167 claims, and 130 of those verdicts were correct. For the other 21, 12 were correct.
 - **Right verdict, right sentence.** 118 of the 142 correct answers quoted at least one sentence the experts marked.
-- **Invented citations.** 8 answers cited a sentence that does not exist. The code removed those citations.
+- **Right sentence, wrong verdict.** 14 of the 20 wrong verdicts quoted a sentence the experts marked. A real, relevant quote does not make the answer right. We added this count after the run.
+- **Badly formatted citations.** In 8 of the 188 answers, one sentence number had stray characters and was dropped. All 8 pointed to real sentences.
 - **The other 112 claims.** The model still gave a verdict on 38 of them.
 
-[Saved answers and metrics](../results/before_after/)
+[Saved answers and metrics](../results/before_after/). They cover the development claims. The prompt trials and the repeat check described below were not saved in this repository.
 
 The rules below were committed before the 188 development claims were run.
 

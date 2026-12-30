@@ -18,24 +18,33 @@ Reading fixed 66 answers and broke 11. The gain is 29 percentage points (95% int
 
 1. You type a scientific claim. The model answers from memory.
 2. It searches 5,183 abstracts and reads the best three.
-3. It answers again and quotes the sentences it used.
+3. It answers again and quotes the sentences it cites.
 4. You ask follow-up questions about the same abstracts.
 
 Code checks that every quote is a real sentence from those abstracts. That does not prove the quote supports the answer, and this is **not a fact-checker**.
 
 ## Run it on your computer
 
-You need Python 3.11 or newer and a graphics card with 4 GB of memory. No account or API key is needed.
+You need Python 3.11, 3.12 or 3.13 and a graphics card with 4 GB of memory. No account or API key is needed.
 
 ```bash
+git clone https://github.com/NikosMav/scifact-hybrid-retrieval
+cd scifact-hybrid-retrieval
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[chat]"
 python scripts/download_scifact.py data/scifact
 ```
 
-Download [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) and the model file [`Qwen3-4B-Instruct-2507-Q4_K_M.gguf`](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF), then start both:
+Download [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) and the model file [`Qwen3-4B-Instruct-2507-Q4_K_M.gguf`](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) into one folder. Start the model there. In Windows PowerShell, write `.\llama-server`:
 
 ```bash
 llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf -c 4096 -ngl 99 --parallel 1 --cache-ram 0
+```
+
+Leave it running. In a second terminal, go to this repository, activate `.venv` again and start the chat:
+
+```bash
 python -m evidence_retrieval.chat --data-dir data/scifact
 ```
 
@@ -60,7 +69,7 @@ I built this alongside NVIDIA's course *Building RAG Agents with LLMs*. The cour
 python scripts/score_before_after.py results/before_after/answers.jsonl --data data/scifact
 ```
 
-This rebuilds every number from the [saved answers](results/before_after/) without a model. The rules were committed before the run. Similar comparisons exist, including [one on SciFact](https://github.com/frankgoldfire-sys/scifact-rag-eval). This is a small local version you can talk to.
+This rebuilds the results above from the [saved answers](results/before_after/) without a model. The rules were committed before the run. The claims have been public since 2020, so the model may have seen them. Similar comparisons exist, including [one on SciFact](https://github.com/frankgoldfire-sys/scifact-rag-eval).
 
 <details>
 <summary>Earlier work in this repository: evidence reader and retrieval benchmarks</summary>

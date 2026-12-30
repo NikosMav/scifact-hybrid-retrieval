@@ -35,7 +35,7 @@ def text_of(content) -> str:
 def quote_lines(answer: dict) -> str:
     lines = [f"> {q['text']}\n>\n> *{q['title'].strip()}* [{q['id']}]" for q in answer["quotes"]]
     if answer["rejected"]:
-        lines.append(f"_{len(answer['rejected'])} citation(s) removed: no such sentence._")
+        lines.append(f"_{len(answer['rejected'])} citation(s) removed: not a valid sentence number._")
     return "\n\n".join(lines)
 
 
@@ -52,8 +52,13 @@ def respond(assess, ask, message: str, history: list[dict]):
             shown.append(step)
             yield list(shown)
         return
-    # Only the last follow-up is remembered. The claim and abstracts are always resent.
-    last = (asked[-1], said[-1][1]) if len(asked) > 1 and said[-1][0] == "assistant" else None
+    # The claim and abstracts are always resent. On top of that, the model sees the last
+    # exchange: its two verdicts at first, then the latest follow-up.
+    turn = max(i for i, (role, _) in enumerate(said) if role == "user")
+    replies = [text for _, text in said[turn + 1:]]
+    if len(asked) == 1:
+        replies = [text for text in replies if text.startswith(("**From memory", "**After reading"))]
+    last = (asked[-1], "\n\n".join(replies)) if replies else None
     answer = ask(asked[0].strip(), message.strip(), last)
     body = "I could not read the model's reply. Please ask again." if answer["answer"] == "invalid" else answer["answer"]
     yield [{"role": "assistant", "content": "\n\n".join(filter(None, [body, quote_lines(answer)]))}]

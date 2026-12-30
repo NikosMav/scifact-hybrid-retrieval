@@ -107,7 +107,7 @@ def page(items, metrics, claims, answers, corpus):
 <ul class="score">{bar("then", "From memory", metrics["before_correct"], n)}{bar("now", "After reading", metrics["after_correct"], n)}{bar("base", "Always “supported”", metrics["always_supported"], n)}</ul>
 <p class="note">Agreement with the expert label. {change} Reading fixed {metrics["fixed"]} answers and broke {metrics["broken"]}.</p>
 <h2>Read the conversations</h2>
-<p class="note">Recorded on my laptop. I chose these examples to show different outcomes, including failures. The score above covers every claim.</p>
+<p class="note">Recorded on my laptop. I chose these examples to show different outcomes, including failures. The score above covers all {n} claims with an expert label.</p>
 <nav class="tabs" aria-label="Choose a conversation">{tabs}</nav>{cases}
 </main><footer><p><a href="{REPO}">Run the chat yourself</a> · <a href="{REPO}/blob/main/docs/before-after.md">How the comparison works</a> · <a href="evidence-reader.html">Earlier evidence reader</a></p>
 <p>Quotes are checked to be real sentences from the abstracts shown. That does not prove they support the answer. This is not a fact-checker.</p>

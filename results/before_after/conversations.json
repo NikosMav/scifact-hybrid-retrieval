@@ -4,8 +4,8 @@
     "tab": "Reading helped",
     "note": "Memory gave the common assumption. The review it quotes found that teaching hospitals typically did no better.",
     "followup": {
-      "question": "Explain this simply",
-      "raw": "{\"answer\": \"The evidence shows that teaching hospitals do not generally provide better patient outcomes than non-teaching hospitals. While some small differences were found for specific conditions, overall the data do not show a clear advantage for teaching hospitals. Studies that adjusted for patient severity and other factors found no significant difference in outcomes. The available evidence suggests teaching status alone does not improve patient care.\", \"sentence_ids\": [\"1:14\", \"1:15\", \"1:10\"]}"
+      "question": "Why did you change your answer?",
+      "raw": "{\"answer\": \"The systematic review found no significant overall improvement in patient outcomes at teaching hospitals, with adjusted mortality risks close to 1.0 and no differences after adjusting for volume, severity, and comorbidity. Specific disease outcomes showed small differences, but overall, teaching status did not markedly improve outcomes.\", \"sentence_ids\": [\"1:7\", \"1:10\", \"1:13\"]}"
     }
   },
   {
